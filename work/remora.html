@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remora Care: Case Study · Aicha Ben Khadda</title>
+  <meta name="description" content="UX/UI case study: Remora Care, an app that helps people living with Alzheimer's get through the day and keeps their family close.">
+  <meta property="og:title" content="Remora Care: UX Case Study">
+  <meta property="og:description" content="UX/UI case study by Aicha Ben Khadda, Bachelor of Design student at Concordia University.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23141834'/%3E%3Cpath d='M8 2l1.8 3.9 4.2.4-3.2 2.8 1 4.1L8 11l-3.8 2.2 1-4.1L2 6.3l4.2-.4z' fill='%23ffd27a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Stencil+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css?v=3">
+  <link rel="stylesheet" href="remora.css?v=2">
+</head>
+<body>
+
+  <header class="bar">
+    <a class="mark" href="../index.html#work"><span>★</span>ABK</a>
+    <nav aria-label="Case study">
+      <a class="toc-link" href="#research">Research</a>
+      <a class="toc-link" href="#define">Define</a>
+      <a class="toc-link" href="#design">Design</a>
+      <a class="toc-link" href="#prototype">Prototype</a>
+      <a href="../index.html#work">← All work</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="code">Case study 02 · UX / Product</p>
+        <h1>Remora Care</h1>
+        <p class="lede">An app that helps people living with Alzheimer's get through the day with confidence, and keeps their family close without taking over.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>UX/UI designer (solo)</dd></div>
+          <div><dt>Type</dt><dd>Self-initiated concept</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026 · in progress</dd></div>
+          <div><dt>Tools</dt><dd>Figma, HTML/CSS prototype</dd></div>
+        </dl>
+      </div>
+      <div class="hero-shots" id="hero-shots" aria-label="Three screens from Remora Care: the patient's home screen, a reminder, and the caregiver's daily overview"></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <div class="tldr">
+        <div><b>Problem</b><p>Memory loss turns everyday tasks like pills, meals and recognizing family into daily stress, and family caregivers worry constantly from a distance.</p></div>
+        <div><b>Approach</b><p>One app, two modes: a calm, one-task-at-a-time phone for the person with Alzheimer's, and a clear overview for the family member who supports them.</p></div>
+        <div><b>Outcome</b><p>Seven screens designed in Figma and a clickable prototype of both modes (try it below), with a testing plan for the next round.</p></div>
+      </div>
+    </div>
+
+    <!-- 01 -->
+    <section class="chapter" id="problem">
+      <div class="wrap">
+        <header>
+          <p class="code" style="color:var(--stamp)">01 · The problem</p>
+          <h2>Two people, one hard day</h2>
+        </header>
+        <div class="stats">
+          <div class="stat"><strong>771,939</strong><p>people in Canada were living with dementia as of January 1, 2025.</p></div>
+          <div class="stat"><strong>1.7M</strong><p>Canadians could be living with dementia by 2050, more than double today.</p></div>
+          <div class="stat"><strong>26 h</strong><p>of care a week, on average, given by care partners of older adults with dementia.</p></div>
+        </div>
+        <p class="small muted" style="margin:-8px 0 24px">Source: <a href="https://alzheimer.ca/en/about-dementia/what-dementia/dementia-numbers-canada" target="_blank" rel="noopener">Alzheimer Society of Canada, Dementia numbers in Canada</a>.</p>
+        <div class="prose">
+          <p>In the early stages of Alzheimer's, many people still live at home. What they lose first is short-term memory: whether they took their pills, what day it is, who is coming to visit. Each small gap chips away at their confidence.</p>
+          <p>Behind them is usually a family member, often a daughter or son with a job and kids of their own, who calls several times a day just to check. My goal: <strong>help the person stay independent for longer, and give their family peace of mind, without making either of them feel watched or tested.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="research">
+      <div class="wrap">
+        <header>
+          <p class="code" style="color:var(--stamp)">02 · Research</p>
+          <h2>What families use today</h2>
+        </header>
+
+        <h3>Competitive scan</h3>
+        <div class="table-scroll">
+          <table class="compare">
+            <thead><tr><th>Category</th><th>Does well</th><th>Falls short</th></tr></thead>
+            <tbody>
+              <tr><td>Phone alarms &amp; reminder apps</td><td>Free and already installed.</td><td>Small text, many menus, and an alarm with no context: “Pills” doesn't say which ones or where they are.</td></tr>
+              <tr><td>Medication apps</td><td>Track doses reliably.</td><td>Built for people who remember to open them. Nothing for the family member.</td></tr>
+              <tr><td>GPS trackers</td><td>Peace of mind for caregivers.</td><td>Can feel like surveillance. The person being tracked often doesn't know what's shared.</td></tr>
+              <tr><td>Paper calendars &amp; notes on the fridge</td><td>Simple, familiar, no tech needed.</td><td>Static. They can't remind at the right moment or tell family something was missed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:10px">The gap: <strong>no tool is designed for both people at once</strong>, with the person living with Alzheimer's treated as a user rather than someone to monitor.</p>
+
+        <h3>Interview plan</h3>
+        <div class="cols">
+          <div class="card"><span class="lbl">Who</span><p>4–5 family caregivers of someone with early-stage Alzheimer's, recruited through my network and local support groups.</p></div>
+          <div class="card"><span class="lbl">Ethics first</span><p>I'll start with caregivers rather than people living with dementia, and use public guidance from the Alzheimer Society of Canada to understand their perspective respectfully.</p></div>
+          <div class="card"><span class="lbl">Key questions</span><ul><li>Walk me through a typical day helping your parent.</li><li>What do you worry about most when you're not there?</li><li>What tools or tricks have you tried? What stuck?</li><li>How does your parent feel about being reminded?</li></ul></div>
+        </div>
+
+        <h3>Proto-personas</h3>
+        <p class="prose muted">I wrote my assumptions down as two proto-personas, one per mode, so the interviews can prove me wrong.</p>
+        <article class="persona">
+          <aside>
+            <div class="avatar" aria-hidden="true" style="background:#1f6f78">M</div>
+            <h4>Margaret, 78</h4>
+            <p>Early-stage Alzheimer's</p>
+            <p>Lives at home in Montréal with her husband Michel</p>
+            <span class="tag">Assumption-based</span>
+          </aside>
+          <div class="body">
+            <blockquote>“I don't want to be a burden. I just need a little help remembering.”</blockquote>
+            <div><h5>Goals</h5><ul><li>Stay in her own home</li><li>Keep her routines and her pride</li></ul></div>
+            <div><h5>Frustrations</h5><ul><li>Forgets if she took her pills</li><li>Feels embarrassed when corrected</li></ul></div>
+            <div><h5>Tech comfort</h5><ul><li>Uses a phone for calls and photos</li><li>Gets lost in menus</li></ul></div>
+            <div><h5>Needs</h5><ul><li>One clear thing at a time</li><li>Faces and photos, not lists</li></ul></div>
+          </div>
+        </article>
+        <article class="persona" style="margin-top:20px">
+          <aside>
+            <div class="avatar" aria-hidden="true" style="background:#c24a2e">S</div>
+            <h4>Sarah, 46</h4>
+            <p>Margaret's daughter</p>
+            <p>Works full-time, visits twice a week</p>
+            <span class="tag">Assumption-based</span>
+          </aside>
+          <div class="body">
+            <blockquote>“I call her four times a day just to check she ate. I can't keep doing this.”</blockquote>
+            <div><h5>Goals</h5><ul><li>Know Mom is okay without calling constantly</li><li>Spot changes early</li></ul></div>
+            <div><h5>Frustrations</h5><ul><li>Only finds out about problems after the fact</li><li>Hard to describe changes to the doctor</li></ul></div>
+            <div><h5>Behaviours</h5><ul><li>Checks her phone between meetings</li><li>Keeps notes about Mom in her phone</li></ul></div>
+            <div><h5>Needs</h5><ul><li>A quick “is everything okay?” view</li><li>Alerts only when it matters</li></ul></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="define">
+      <div class="wrap">
+        <header>
+          <p class="code" style="color:var(--stamp)">03 · Define</p>
+          <h2>Framing the problem</h2>
+        </header>
+        <ul class="hmw">
+          <li>help Margaret finish her daily tasks without having to remember how to use an app?</li>
+          <li>give Sarah peace of mind without making Margaret feel watched?</li>
+          <li>help Margaret feel safe the moment she feels lost?</li>
+        </ul>
+
+        <h3>Why “Remora”?</h3>
+        <p class="prose">A remora is a small fish that travels alongside a larger one, staying close and helping quietly. That's the role I wanted for the app: a companion that stays nearby, not a supervisor.</p>
+
+        <h3>Design principles</h3>
+        <div class="cols principles">
+          <div class="card"><h4>One thing at a time</h4><p>Each screen in Margaret's mode asks for one decision, with buttons at least 56px tall and text at least 18px.</p></div>
+          <div class="card"><h4>Recognition over recall</h4><p>Show faces, photos and places instead of names and menus. “The blue pill box on the kitchen table” beats “Pills, 9:00”.</p></div>
+          <div class="card"><h4>Never a test</h4><p>The app never asks Margaret to remember something. It tells her, kindly, and doesn't point out mistakes.</p></div>
+          <div class="card"><h4>Dignity &amp; consent</h4><p>Sharing with family is agreed together and visible to Margaret. Exact location is only shared when she asks for help.</p></div>
+        </div>
+
+        <h3>Key decision: two modes, not two apps</h3>
+        <div class="decision">
+          <div class="before">
+            <h4>First idea</h4>
+            <p>One app with the same tabs and settings for everyone, where the caregiver sets things up on the patient's phone.</p>
+          </div>
+          <div class="after">
+            <h4>What I designed instead</h4>
+            <p>Margaret's mode has <strong>no navigation at all</strong>: just today, her people, and a help button. Everything complex lives on Sarah's phone. Each person gets an interface built for their abilities.</p>
+          </div>
+        </div>
+
+        <h3>Key decision: reassure first, then act</h3>
+        <div class="decision">
+          <div class="before">
+            <h4>First idea</h4>
+            <p>An “Emergency” button that immediately calls a contact and sends an alert.</p>
+          </div>
+          <div class="after">
+            <h4>What I designed instead</h4>
+            <p>“I need help” first says <strong>“You're safe.”</strong> and shows where she is, then lets her call Sarah or get directions home. Panic makes memory worse, so the first job is to calm her down.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="design">
+      <div class="wrap">
+        <header>
+          <p class="code" style="color:var(--stamp)">04 · Design</p>
+          <h2>From flow to screens</h2>
+        </header>
+
+        <h3>User flows</h3>
+        <p class="flow-label">Margaret · a reminder</p>
+        <ol class="flow">
+          <li><div class="step"><b>Reminder</b><span>Full screen, with a photo</span></div></li>
+          <li><div class="step key"><b>I took them</b><span>One big button</span></div></li>
+          <li><div class="step"><b>Back to today</b><span>Shows what's next</span></div></li>
+          <li><div class="step"><b>Sarah's phone</b><span>Marked as done, no alert</span></div></li>
+        </ol>
+        <p class="flow-label">Margaret · feeling lost</p>
+        <ol class="flow">
+          <li><div class="step"><b>I need help</b><span>Always on the home screen</span></div></li>
+          <li><div class="step key"><b>You're safe</b><span>Where she is, who's been told</span></div></li>
+          <li><div class="step"><b>Call Sarah</b><span>or directions home</span></div></li>
+        </ol>
+        <p class="flow-label">Sarah · a missed task</p>
+        <ol class="flow">
+          <li><div class="step"><b>2 reminders, no answer</b><span>App waits before alerting</span></div></li>
+          <li><div class="step key"><b>Alert on Today</b><span>“Missed: lunch at 12:00”</span></div></li>
+          <li><div class="step"><b>Call Mom</b><span>One tap</span></div></li>
+          <li><div class="step"><b>Weekly summary</b><span>Patterns to share with the doctor</span></div></li>
+        </ol>
+
+        <h3>Visual system</h3>
+        <div class="swatches">
+          <div><i style="background:#1f6f78"></i><p><b>Teal</b>#1F6F78 · main actions</p></div>
+          <div><i style="background:#fbf6ee"></i><p><b>Linen</b>#FBF6EE · background</p></div>
+          <div><i style="background:#f6d365"></i><p><b>Sunflower</b>#F6D365 · photos, notes</p></div>
+          <div><i style="background:#c24a2e"></i><p><b>Brick</b>#C24A2E · help, missed tasks</p></div>
+          <div><i style="background:#1b2a4a"></i><p><b>Navy</b>#1B2A4A · text</p></div>
+        </div>
+        <div class="type-spec">
+          <div><small>Typeface · Atkinson Hyperlegible</small><span style="font-family:'Atkinson Hyperlegible',sans-serif;font-size:30px;font-weight:700">Good morning, Margaret</span></div>
+          <div class="small" style="max-width:420px"><small>Why this font</small>Atkinson Hyperlegible was designed by the Braille Institute for readers with low vision. Its letters are hard to confuse, which matters for older eyes. Text meets WCAG AA contrast, and colour is never the only signal.</div>
+        </div>
+        <p class="small muted" style="margin-top:14px">All screens, colour variables and components (Button, Person card, Reminder row) are built in Figma.</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="prototype">
+      <div class="wrap">
+        <header>
+          <p class="code" style="color:var(--stamp)">05 · Prototype</p>
+          <h2>Try both sides</h2>
+          <p class="muted" style="margin:10px 0 0">Switch between Margaret's phone and Sarah's phone. Everything is clickable.</p>
+        </header>
+        <div class="proto">
+          <div>
+            <div class="phone" id="proto-phone" aria-label="Interactive Remora Care prototype"></div>
+            <p class="hint">Interactive · tap anything</p>
+          </div>
+          <div class="proto-side">
+            <p class="flow-label" style="margin-top:0">Margaret's phone</p>
+            <ul class="proto-tabs" aria-label="Margaret's screens">
+              <li><button data-go="p-home">Home</button></li>
+              <li><button data-go="p-remind">Reminder</button></li>
+              <li><button data-go="p-people">My people</button></li>
+              <li><button data-go="p-help">I need help</button></li>
+            </ul>
+            <p class="flow-label">Sarah's phone</p>
+            <ul class="proto-tabs" aria-label="Sarah's screens">
+              <li><button data-go="c-today">Today</button></li>
+              <li><button data-go="c-new">New reminder</button></li>
+              <li><button data-go="c-week">This week</button></li>
+            </ul>
+            <ul class="notes">
+              <li data-note="p-home"><b>Today, in plain words</b><p>The date, the time of day and the weather are written out in a sentence, because orientation (“what day is it?”) is one of the first things to slip.</p></li>
+              <li data-note="p-home"><b>No menus</b><p>Just what's next, what's later, her people and help. Nothing to learn or remember.</p></li>
+              <li data-note="p-remind"><b>Context, not just an alarm</b><p>A photo of the actual pill box and where it is. Sarah adds these when she creates the reminder.</p></li>
+              <li data-note="p-people"><b>Faces and relationships</b><p>“Sarah, your daughter” helps without making Margaret admit she forgot.</p></li>
+              <li data-note="p-help"><b>Calm before action</b><p>Reassurance first, then her location in words, then one big button to call.</p></li>
+              <li data-note="c-today"><b>Alerts only when it matters</b><p>Sarah is only alerted after two unanswered reminders, so she isn't flooded with notifications.</p></li>
+              <li data-note="c-new"><b>Set up for her, not by her</b><p>Sarah creates reminders, adds photos and can record her own voice reading them out loud.</p></li>
+              <li data-note="c-week"><b>Patterns for the doctor</b><p>A weekly view makes changes visible and gives Sarah something concrete to bring to appointments.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="testing">
+      <div class="wrap">
+        <header>
+          <p class="code" style="color:var(--stamp)">06 · Next: usability testing</p>
+          <h2>How I'll test it</h2>
+        </header>
+        <p class="prose">Round one: 5 family caregivers test Sarah's mode, and 3–4 older adults (65+, without dementia) test Margaret's mode for readability and ease. Any testing with people living with dementia would only happen with their consent, a family member present, and guidance from professionals.</p>
+        <ol class="tasks">
+          <li><span>(Margaret) Mark your morning pills as taken.<small>Success: done without help, first try.</small></span></li>
+          <li><span>(Margaret) You feel lost. Get help.<small>Success: finds the help button and understands where she is.</small></span></li>
+          <li><span>(Sarah) Check if your mom is okay today.<small>Success: understands the status in under 10 seconds.</small></span></li>
+          <li><span>(Sarah) Add an evening pill reminder that repeats every day.<small>Success: saves it without errors.</small></span></li>
+        </ol>
+
+        <h3>What I learned so far</h3>
+        <div class="prose">
+          <p>Designing for someone with memory loss changed how I think about “easy to use”. For most apps, easy means fast. For Margaret, easy means she never has to remember how it works, and never feels judged. Designing for two very different people at once also taught me that the best solution can be two different interfaces built on the same information.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="next">
+    <div class="wrap">
+      <div>
+        <h2>Like what you see?</h2>
+        <p>I'm looking for design internships and roles.</p>
+      </div>
+      <div class="btns">
+        <a class="pbtn solid" href="mailto:a.bkhadda@gmail.com">Email me</a>
+        <a class="pbtn" href="../index.html#work">← Back to all work</a>
+      </div>
+    </div>
+  </section>
+  <div class="foot"><div class="wrap">© 2026 Aicha Ben Khadda · Remora Care is a concept project, not a medical device. People and places shown are fictional.</div></div>
+
+  <!-- ============ App screens ============ -->
+  <template id="tpl-p-home">
+    <div class="screen" data-screen="p-home"><div class="scroll">
+      <p class="r-date">Tuesday, November 24</p>
+      <p class="r-h1 xl">Good morning, Margaret</p>
+      <p class="r-p">9:15 in the morning · Sunny, 4°C</p>
+      <div class="r-card tint" data-next>
+        <p class="r-lbl">Next</p>
+        <p class="r-t">Take your morning pills</p>
+        <p class="r-p">The blue pill box is on the kitchen table.</p>
+        <button class="r-btn" data-took>I took them</button>
+      </div>
+      <div class="r-card"><p class="r-lbl">Later today</p><p class="r-t">Sarah visits at 2:00 pm</p></div>
+      <div class="r-grow"></div>
+      <button class="r-btn sec" data-go="p-people">My people</button>
+      <button class="r-btn danger" data-go="p-help">I need help</button>
+    </div></div>
+  </template>
+
+  <template id="tpl-p-remind">
+    <div class="screen s-remind" data-screen="p-remind"><div class="scroll">
+      <span class="r-badge">9:00 am</span>
+      <p class="r-h1 xl">Time for your morning pills</p>
+      <div class="r-photo">Photo: blue pill box</div>
+      <p class="r-p" style="font-size:17px">It is on the kitchen table, next to the radio.</p>
+      <div class="r-grow"></div>
+      <button class="r-btn" data-took data-go="p-home">I took them</button>
+      <button class="r-btn sec" data-go="p-home">Remind me in 10 minutes</button>
+    </div></div>
+  </template>
+
+  <template id="tpl-p-people">
+    <div class="screen" data-screen="p-people"><div class="scroll">
+      <p class="r-h1 xl">My people</p>
+      <p class="r-p" style="color:var(--r-muted)">Tap someone to call them.</p>
+      <button class="r-person" data-call><i>S</i><span><b>Sarah</b><small>Your daughter</small></span></button>
+      <button class="r-person" data-call><i>M</i><span><b>Michel</b><small>Your husband</small></span></button>
+      <button class="r-person" data-call><i>L</i><span><b>Léa</b><small>Your granddaughter</small></span></button>
+      <button class="r-person" data-call><i>N</i><span><b>Dr. Nguyen</b><small>Your doctor</small></span></button>
+      <div class="r-grow"></div>
+      <button class="r-btn sec" data-go="p-home">Back to today</button>
+    </div></div>
+  </template>
+
+  <template id="tpl-p-help">
+    <div class="screen s-help" data-screen="p-help"><div class="scroll">
+      <p class="r-h1 coral">You're safe.</p>
+      <p class="r-p" style="font-size:16px">Sarah has been told where you are. She will call you right away.</p>
+      <div class="r-card"><p class="r-lbl">You are at</p><p class="r-t" style="font-size:22px">Home</p><p class="r-p">123 Rue des Érables, Montréal</p></div>
+      <p class="r-toast" data-toast hidden></p>
+      <div class="r-grow"></div>
+      <button class="r-btn danger" data-say="Calling Sarah…">Call Sarah now</button>
+      <button class="r-btn sec" data-say="You're already home. Sarah is calling you.">Show me the way home</button>
+      <button class="r-btn sec sm" data-go="p-home">Back to today</button>
+    </div></div>
+  </template>
+
+  <template id="tpl-c-today">
+    <div class="screen" data-screen="c-today">
+      <div class="scroll">
+        <p class="r-date">Hi Sarah</p>
+        <p class="r-h1">Mom's day</p>
+        <div class="r-card tint"><p class="r-lbl">At home · last active 9:42</p><p class="r-t" data-progress>3 of 5 reminders done today</p></div>
+        <div class="r-card alert"><p class="r-t" style="font-size:16px">Missed: lunch at 12:00</p><p class="r-p">No response after 2 reminders. Want to give her a call?</p><button class="r-btn danger sm" data-say-self="Calling Mom…">Call Mom</button></div>
+        <p class="r-lbl">Today</p>
+        <div data-rows style="display:grid;gap:8px">
+          <div class="r-row"><span class="tm">8:00</span><span class="ti">Breakfast</span><span class="r-chip done">Done</span></div>
+          <div class="r-row"><span class="tm">9:00</span><span class="ti">Morning pills</span><span class="r-chip done">Done</span></div>
+          <div class="r-row"><span class="tm">10:30</span><span class="ti">Short walk</span><span class="r-chip done">Done</span></div>
+          <div class="r-row"><span class="tm">12:00</span><span class="ti">Lunch</span><span class="r-chip missed">Missed</span></div>
+          <div class="r-row"><span class="tm">14:00</span><span class="ti">Sarah visits</span><span class="r-chip up">Upcoming</span></div>
+        </div>
+      </div>
+      <nav class="r-tabs"><button data-go="c-today" aria-current="page">Today</button><button data-go="c-new">+ New</button><button data-go="c-week">This week</button></nav>
+    </div>
+  </template>
+
+  <template id="tpl-c-new">
+    <div class="screen" data-screen="c-new">
+      <div class="scroll">
+        <p class="r-h1">New reminder</p>
+        <p class="r-lbl">What should Mom do?</p>
+        <div class="r-input">Take evening pills</div>
+        <p class="r-lbl">When</p>
+        <div class="r-chips" data-group><button aria-pressed="false">Morning</button><button aria-pressed="false">Noon</button><button aria-pressed="true">Evening</button><button aria-pressed="false">Custom</button></div>
+        <p class="r-lbl">Repeat</p>
+        <div class="r-chips" data-group><button aria-pressed="false">Once</button><button aria-pressed="true">Every day</button><button aria-pressed="false">Weekdays</button></div>
+        <div class="r-add"><b>+ Add a photo</b><small>A picture of the pill box helps her recognize it</small></div>
+        <div class="r-card"><p class="r-t" style="font-size:15px">Read it out loud</p><p class="r-p" style="color:var(--r-muted)">Remora says the reminder in your recorded voice.</p></div>
+        <button class="r-btn" data-save>Save reminder</button>
+      </div>
+      <nav class="r-tabs"><button data-go="c-today">Today</button><button data-go="c-new" aria-current="page">+ New</button><button data-go="c-week">This week</button></nav>
+    </div>
+  </template>
+
+  <template id="tpl-c-week">
+    <div class="screen" data-screen="c-week">
+      <div class="scroll">
+        <p class="r-h1">This week</p>
+        <p class="r-date">Nov 18 – 24</p>
+        <div class="r-card">
+          <p class="r-t" style="font-size:15px">Reminders completed</p>
+          <div class="r-bars" aria-hidden="true"><span><i style="height:85%"></i>M</span><span><i style="height:70%"></i>T</span><span><i style="height:85%"></i>W</span><span><i class="low" style="height:50%"></i>T</span><span><i style="height:78%"></i>F</span><span><i class="low" style="height:50%"></i>S</span><span><i style="height:70%"></i>S</span></div>
+          <p class="r-p">Lunch was missed 3 times, always on busy afternoons.</p>
+        </div>
+        <div class="r-card note"><p class="r-t" style="font-size:15px">Notes for her next appointment</p><p class="r-p">Seemed confused about the date on Thursday. Slept well most nights.</p></div>
+        <div class="r-grow"></div>
+        <button class="r-btn sec" data-say-self="Summary sent to Dr. Nguyen ✓">Share with Dr. Nguyen</button>
+      </div>
+      <nav class="r-tabs"><button data-go="c-today">Today</button><button data-go="c-new">+ New</button><button data-go="c-week" aria-current="page">This week</button></nav>
+    </div>
+  </template>
+
+  <script src="remora.js?v=1"></script>
+</body>
+</html>

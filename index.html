@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aicha Ben Khadda — Portfolio</title>
+  <meta name="description" content="Portfolio of Aicha Ben Khadda. Bachelor of Design student at Concordia University focused on UX and product design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
+  <meta property="og:title" content="Aicha Ben Khadda · Design Portfolio">
+  <meta property="og:description" content="Bachelor of Design student at Concordia University focused on UX and product design.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23141834'/%3E%3Cpath d='M8 2l1.8 3.9 4.2.4-3.2 2.8 1 4.1L8 11l-3.8 2.2 1-4.1L2 6.3l4.2-.4z' fill='%23ffd27a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body class="intro">
+
+  <!-- The pixel-art parade ground (scene.js) -->
+  <canvas id="scene" aria-label="Pixel-art squad marching onto a parade ground and saluting as jets fly over an airfield"></canvas>
+  <div id="bubble" aria-hidden="true"></div>
+
+  <button id="skip" class="pixel-btn ghost">Skip intro ›</button>
+
+  <audio id="bgm" src="music/theme.mp3?v=12" loop preload="auto"></audio>
+  <div class="music" id="music" hidden>
+    <button id="sound" class="pixel-btn ghost small" aria-pressed="false">♪ Sound: off</button>
+    <p class="credit">Music: <a href="https://soundcloud.com/hayden-folker" target="_blank" rel="noopener">“The Constellation” by Hayden Folker</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
+  </div>
+
+  <!-- ============ Revealed after the flyover ============ -->
+  <header class="nav reveal-item" style="--d:0">
+    <a class="mark" href="#" aria-label="Home"><span class="star">★</span>ABK</a>
+    <nav>
+      <button data-open="ops">Work</button>
+      <button data-open="record">About</button>
+      <button data-open="skills">Skills</button>
+      <button data-open="comms">Contact</button>
+    </nav>
+    <a class="pixel-btn" id="resume" href="resume/Aicha-Ben-Khadda-Resume.pdf" download hidden>Resume ↓</a>
+  </header>
+
+  <section class="hero">
+    <p class="kicker reveal-item" style="--d:1"><span class="blink">■</span> Transmission received</p>
+    <h1 class="name reveal-item" style="--d:2">Aicha Ben Khadda</h1>
+    <p class="role reveal-item" style="--d:3">Bachelor of Design Student</p>
+    <p class="blurb reveal-item" style="--d:4">I design digital products that feel simple to use, from user research and flows to polished, interactive interfaces like this site. Discipline in the process, personality in the result.</p>
+    <div class="cta reveal-item" style="--d:5">
+      <button class="pixel-btn solid" data-open="ops">View my work</button>
+      <button class="pixel-btn" data-open="comms">Get in touch</button>
+    </div>
+  </section>
+
+  <div class="hud reveal-item" style="--d:6">
+    <span>Tip: click a soldier</span>
+    <button id="replay" class="pixel-btn ghost small">↻ Replay</button>
+  </div>
+
+  <!-- ============ Portfolio folder ============ -->
+  <div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden>
+    <div class="folder">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="ops">Work</button>
+        <button role="tab" data-tab="record">About</button>
+        <button role="tab" data-tab="skills">Skills</button>
+        <button role="tab" data-tab="comms">Contact</button>
+      </div>
+      <div class="paper">
+        <button class="close" aria-label="Close portfolio">✕</button>
+        <div class="stamp" aria-hidden="true">Declassified</div>
+        <h2 id="dossier-title" class="sr-only">Portfolio</h2>
+
+        <section class="pane" data-pane="ops">
+          <h3>Selected work</h3>
+          <div class="ops">
+            <article>
+              <img class="thumb" src="img/parade-thumb.svg" alt="" width="400" height="220">
+              <span class="op-code">01 · Interactive</span>
+              <h4>Parade Ground Portfolio</h4>
+              <p>This site. An animated pixel-art world that turns a personal story into an experience: a squad marches in, salutes, and the portfolio is revealed.</p>
+              <p class="tags">Art direction · Pixel art · Motion · Web</p>
+              <a href="#" data-close>You're looking at it →</a>
+            </article>
+            <article class="feature">
+              <a class="thumb-link" href="work/remora.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="img/remora-thumb.svg" alt="" width="400" height="220"></a>
+              <span class="op-code">02 · UX / Product · Case study</span>
+              <h4>Remora Care</h4>
+              <p>An app that helps people living with Alzheimer's get through the day, with a calm one-task-at-a-time mode for them and a clear overview for the family member who supports them.</p>
+              <p class="tags">Research · Accessibility · User flows · UI · Prototype</p>
+              <a href="work/remora.html">Read the case study →</a>
+            </article>
+            <article>
+              <a class="thumb-link" href="college/index.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="img/college-thumb.jpg" alt="" width="400" height="220"></a>
+              <span class="op-code">03 · Interactive · 3D</span>
+              <h4>College Portfolio</h4>
+              <p>My work from Digital Arts and New Media at Champlain College, as a 3D world. A clip from my animation plays, you step into the alien's eyes, and every planet in the sky is a course. Click one to explore.</p>
+              <p class="tags">Concept · Art direction · 3D · Animation · Web</p>
+              <a href="college/index.html">Explore it →</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="pane" data-pane="record">
+          <div class="id-row">
+            <div class="photo"><img src="img/aicha.webp" alt="Portrait of Aicha Ben Khadda" width="112" height="136"></div>
+            <dl class="id">
+              <div><dt>Name</dt><dd>Aicha Ben Khadda</dd></div>
+              <div><dt>Program</dt><dd>Bachelor of Design</dd></div>
+              <div><dt>School</dt><dd>Concordia University, Montreal</dd></div>
+              <div><dt>Focus</dt><dd>UX / Product Design</dd></div>
+              <div><dt>Status</dt><dd>Open to design internships &amp; roles</dd></div>
+            </dl>
+          </div>
+          <p class="bio">I'm a design student at Concordia with a background in Digital Arts and New Media. Alongside school I serve in the Canadian Armed Forces Reserve, which taught me to plan carefully, take feedback well, and deliver on deadline. I bring that to every brief.</p>
+          <h3>Education &amp; experience</h3>
+          <ul class="log">
+            <li><span>2026 — now</span><b>Bachelor of Arts, Design</b><em>Concordia University</em></li>
+            <li><span>2024 — 2026</span><b>Digital Arts and New Media</b><em>Champlain College Saint-Lambert</em></li>
+            <li><span>2022 — now</span><b>Mobile Support Equipment Operator</b><em>Canadian Armed Forces · Reserve</em></li>
+          </ul>
+        </section>
+
+        <section class="pane" data-pane="skills">
+          <h3>Design skills</h3>
+          <ul class="badges">
+            <li>User research</li><li>User flows</li><li>Wireframing</li><li>Prototyping</li>
+            <li>UI design</li><li>Usability testing</li><li>Interaction design</li><li>Motion design</li>
+          </ul>
+          <h3>Toolkit</h3>
+          <ul class="ribbons">
+            <li><i style="--a:#a259ff;--b:#1abcfe"></i>Figma</li>
+            <li><i style="--a:#ff9a00;--b:#330000"></i>Adobe Illustrator</li>
+            <li><i style="--a:#31a8ff;--b:#001e36"></i>Adobe Photoshop</li>
+            <li><i style="--a:#ff3366;--b:#49021f"></i>Adobe InDesign</li>
+            <li><i style="--a:#e44d26;--b:#264de4"></i>HTML, CSS &amp; JavaScript</li>
+          </ul>
+        </section>
+
+        <section class="pane" data-pane="comms">
+          <h3>Let's work together</h3>
+          <p>Looking for a designer for an internship, a role, or a project? I'd love to hear from you.</p>
+          <ul class="channels">
+            <li><a href="mailto:a.bkhadda@gmail.com">✉ a.bkhadda@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/aicha-ben-khadda-387b16421" target="_blank" rel="noopener">◆ LinkedIn</a></li>
+            <li><a href="https://github.com/abkhadda-alt" target="_blank" rel="noopener">◆ GitHub</a></li>
+          </ul>
+          <p class="over">— Over and out.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="scene.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+</body>
+</html>

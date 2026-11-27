@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aicha Ben Khadda · College Portfolio</title>
+  <meta name="description" content="College portfolio of Aicha Ben Khadda: an interactive 3D planet where every planet in the sky is a course, from 2D design to animation.">
+  <meta property="og:title" content="Aicha Ben Khadda · College Portfolio">
+  <meta property="og:description" content="Step into the alien's eyes and explore my college work, one planet at a time.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%233ed43c'/%3E%3Cellipse cx='5.5' cy='8' rx='2' ry='2.6' fill='%23120a2a'/%3E%3Cellipse cx='10.5' cy='8' rx='2' ry='2.6' fill='%23120a2a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/space.css?v=5">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="gate">
+
+  <canvas id="space" aria-hidden="true"></canvas>
+
+  <h1 class="sr-only">Aicha Ben Khadda · College Portfolio</h1>
+
+  <!-- Intro -->
+  <div class="cutscene" id="cutscene">
+    <video id="introBlur" src="media/intro.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+    <video id="intro" src="media/intro.mp4" autoplay muted playsinline preload="auto" aria-label="Intro: a clip from my animation, an alien looking out of a spaceship"></video>
+    <p class="source">Intro · from my animation <em>Alien</em></p>
+    <div class="captions" aria-live="polite">
+      <p data-at="0">This is <em>Alien</em>, an animation I made for my Animation class.</p>
+      <p data-at="2.6">Now step inside its eyes. Every planet you'll see is a piece of my college work.</p>
+    </div>
+    <button class="tap-play" id="tapPlay" hidden>▶ Play intro</button>
+    <button class="skip" id="skip">Skip ›</button>
+  </div>
+
+  <!-- Planet -->
+  <header class="hud top" id="hudTop">
+    <a class="name" href="index.html">Aicha Ben Khadda</a>
+    <nav>
+      <a href="../index.html#work" class="home-link">← Main portfolio</a>
+      <a href="works.html" id="hudWorks">All works</a>
+      <button id="sound" aria-pressed="true">♪ Music on</button>
+    </nav>
+  </header>
+  <p class="hud hint" id="hint">Move your hand around · click a planet to open my work</p>
+  <div class="tip" id="tip" role="status" aria-live="polite" hidden>
+    <b id="tipName"></b>
+    <span id="tipCount"></span>
+    <div class="thumbs" id="tipThumbs"></div>
+  </div>
+  <div class="reticle" id="reticle" aria-hidden="true"></div>
+  <nav class="planet-list" id="planetList" aria-label="Courses"></nav>
+  <div class="loading" id="loading" hidden><span></span>Growing the grass…</div>
+  <div class="fade" id="fade"></div>
+  <div class="works-frame" id="worksFrame" hidden><iframe id="worksIframe" title="My works" src="about:blank"></iframe></div>
+
+  <script src="works-data.js?v=15"></script>
+  <script type="module" src="js/space.js?v=16"></script>
+</body>
+</html>

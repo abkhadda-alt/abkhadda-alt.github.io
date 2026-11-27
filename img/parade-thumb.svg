@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 55" shape-rendering="crispEdges">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141834"/><stop offset="1" stop-color="#3b3a6b"/></linearGradient></defs>
+  <rect width="100" height="55" fill="url(#s)"/>
+  <g fill="#fff"><rect x="8" y="6" width="1" height="1"/><rect x="22" y="12" width="1" height="1"/><rect x="40" y="5" width="1" height="1"/><rect x="63" y="9" width="1" height="1"/><rect x="88" y="4" width="1" height="1"/><rect x="77" y="15" width="1" height="1"/></g>
+  <rect x="80" y="8" width="6" height="6" fill="#ffd27a"/>
+  <g fill="#c9cfe0"><path d="M20 20h8l3-2h2l-2 3h-11z"/><path d="M36 25h8l3-2h2l-2 3h-11z"/><path d="M52 20h8l3-2h2l-2 3h-11z"/></g>
+  <rect y="40" width="100" height="15" fill="#4b5320"/>
+  <rect y="40" width="100" height="2" fill="#5e6a2a"/>
+  <g>
+    <g id="sol"><rect x="0" y="31" width="3" height="2" fill="#333a14"/><rect x="0" y="33" width="3" height="2" fill="#e0b48a"/><rect x="0" y="35" width="3" height="4" fill="#4b5320"/><rect x="0" y="39" width="1" height="2" fill="#1d1d18"/><rect x="2" y="39" width="1" height="2" fill="#1d1d18"/><rect x="3" y="33" width="1" height="1" fill="#e0b48a"/></g>
+    <use href="#sol" x="30"/><use href="#sol" x="37"/><use href="#sol" x="44"/><use href="#sol" x="51"/><use href="#sol" x="58"/><use href="#sol" x="65"/>
+  </g>
+</svg>
