@@ -260,3 +260,11 @@ body.revealed .reveal-item {
 .ops article { display: flex; flex-direction: column; }
 .ops article > a:last-child { margin-top: auto; font-family: var(--pixel); font-size: 11px; text-transform: uppercase; }
 .ops .feature { background: #fff; }
+
+/* ----- resume tab ----- */
+.resume-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.file-btn { display: inline-block; padding: 8px 12px 7px; font-family: var(--pixel); font-size: 11px; text-transform: uppercase; text-decoration: none; color: var(--ink) !important; background: var(--sun); border: 2px solid var(--ink); box-shadow: 3px 3px 0 rgba(29,29,24,.3); }
+.file-btn.ghost { background: rgba(255,255,255,.5); }
+.file-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 rgba(29,29,24,.3); }
+.resume-sheet { display: block; max-width: 640px; margin: 0 auto; border: 2px solid var(--ink); box-shadow: 6px 6px 0 rgba(29,29,24,.25); background: #fff; }
+.resume-sheet img { display: block; width: 100%; height: auto; }
